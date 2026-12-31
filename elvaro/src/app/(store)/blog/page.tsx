@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { connection } from "next/server";
 import { publicClient } from "@/lib/supabase/server";
 import { date } from "@/lib/format";
+import { configured } from "@/lib/env";
 
 export const metadata: Metadata = { title: "Journal", alternates: { canonical: "/blog" } };
-export const revalidate = 60;
 export default async function Blog() {
+  await connection(); // read posts per request, never at build time
+  if (!configured()) return null; // the layout shows setup instructions
   const { data } = await publicClient().from("blog_posts").select("slug, title, excerpt, cover, published_at").order("published_at", { ascending: false }).limit(60);
   return (
     <div className="wrap py-10">

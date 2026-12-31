@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { getSettings } from "@/lib/data";
 import { getSession } from "@/lib/auth";
 import { themeCss } from "@/lib/theme";
@@ -10,6 +11,7 @@ import { Footer } from "@/components/store/Footer";
 import { Overlays, type PopupData } from "@/components/store/Overlays";
 
 export default async function StoreLayout({ children }: { children: React.ReactNode }) {
+  await connection(); // never prerender: a build without variables must not freeze this notice into pages
   if (!configured()) return (
     <main className="wrap py-24"><h1 className="h2">Setup needed</h1><p className="mt-4 max-w-lg">Add your Supabase URL and keys to <code>.env.local</code>, run the migrations and seed, then restart. See README.md.</p></main>
   );

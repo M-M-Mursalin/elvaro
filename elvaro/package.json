@@ -15,7 +15,7 @@
     "seed:generate": "node scripts/seed.mjs"
   },
   "engines": {
-    "node": ">=22.18"
+    "node": "22.x"
   },
   "dependencies": {
     "@fontsource-variable/montserrat": "^6.0.1",
