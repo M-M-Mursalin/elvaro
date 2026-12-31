@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@layer base {
+  body { @apply bg-stone-100 text-stone-900 antialiased; }
+  input { @apply w-full rounded border border-stone-300 bg-white px-3 py-2; }
+  button { @apply cursor-pointer rounded bg-emerald-900 px-4 py-2 text-white disabled:opacity-50; }
+}
+
+/* showroom */
+.sr-root { position: relative; height: calc(100svh - 64px); min-height: 480px; overflow: hidden; background: #eadbcb; }
+.sr-root button, .sr-root .sr-chip { min-height: 36px; }
+.sr-hud { position: absolute; inset: auto 8px 10px 8px; z-index: 3; display: grid; gap: 8px; justify-items: center; pointer-events: none; }
+.sr-hud > * { pointer-events: auto; }
+.sr-chip { border-radius: 999px; background: rgb(18 40 33 / .85); color: #fff; padding: 6px 14px; font-size: 14px; }
+.sr-badge { position: absolute; top: 8px; left: 8px; z-index: 3; background: rgb(0 0 0 / .65); color: #fff; padding: 2px 8px; font-size: 12px; }
+.sr-hud .sr-badge { position: static; }
+.sr-btn { display: inline-block; border-radius: 4px; background: #123f33; color: #fff; padding: 8px 16px; text-align: center; }
+.sr-link { background: transparent !important; color: inherit !important; text-decoration: underline; padding: 0 !important; }
+.sr-card { width: 100%; background: #fff !important; color: inherit !important; }
+.sr-panel { position: absolute; z-index: 4; right: 0; top: 0; bottom: 0; width: min(340px, 100%); overflow-y: auto; background: rgb(255 250 245 / .97); padding: 16px; display: flow-root; }
+.sr-panel > * + * { margin-top: 10px; }
+.sr-photo { width: 100%; height: 190px; object-fit: contain; clear: both; }
+.sr-option { display: inline-flex; gap: 6px; align-items: center; background: #fff !important; color: #1a1411 !important; border: 1px solid #bbb; }
+.sr-option[aria-pressed="true"] { border-color: #123f33; box-shadow: 0 0 0 1px #123f33; }
+.sr-option i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid #999; }
+@media (max-width: 640px) { .sr-panel { top: auto; width: 100%; max-height: 68%; } }
+.sr-fitting { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-columns: 24fr 52fr 24fr; align-items: center; gap: 0; padding: 12px 12px 70px;
+  background: linear-gradient(90deg, transparent 24%, #ecd9c8 24% 76%, transparent 76%), repeating-linear-gradient(90deg, var(--wood) 0 14px, #1f0906 14px 20px); }
+.sr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-height: 100%; overflow: auto; }
+.sr-grid button { width: 100%; background: rgb(255 255 255 / .12); padding: 3px; }
+.sr-grid button[aria-pressed="true"] { outline: 2px solid #fff; }
+.sr-grid img { aspect-ratio: 2/3; width: 100%; object-fit: contain; }
+.sr-model { height: 100%; width: 100%; min-height: 0; object-fit: contain; align-self: stretch; }
+.sr-fitting > ul, .sr-fitting > img { min-height: 0; }
+.sr-fitting { grid-template-rows: minmax(0, 1fr); }
+.sr-info { color: #fff; display: grid; gap: 8px; padding-left: 24px; }
+@media (max-width: 640px) {
+  .sr-fitting { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto auto; background: #ecd9c8; padding-bottom: 100px; }
+  .sr-model { grid-row: 1; } .sr-info { grid-row: 2; color: #1a1411; text-align: center; }
+  .sr-grid { grid-row: 3; display: flex; overflow-x: auto; } .sr-grid li { flex: 0 0 56px; }
+}
+.sr-curtain { position: absolute; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; visibility: hidden; transition: visibility 0s linear var(--ms); }
+.sr-curtain.closed { pointer-events: auto; visibility: visible; transition-delay: 0s; }
+.sr-curtain i { position: absolute; top: -1%; bottom: -1%; left: 0; width: 6.6%; transform: translateX(calc(var(--out) / 0.066)) scaleX(.35); transform-origin: left;
+  transition: transform calc(var(--ms) * .7) cubic-bezier(.62,.02,.3,1) calc(var(--ms) * .3 * (1 - var(--d)));
+  background: linear-gradient(90deg, rgb(0 0 0 / .72), rgb(0 0 0 / .1) 30%, rgb(255 255 255 / .17) 52%, rgb(0 0 0 / .18) 72%, rgb(0 0 0 / .72)), linear-gradient(rgb(0 0 0 / .25), transparent 30%, rgb(0 0 0 / .35)), var(--curtain);
+  box-shadow: 0 0 24px rgb(0 0 0 / .45); border-radius: 0 0 40% 40% / 0 0 1.5% 1.5%; }
+.sr-curtain.closed i { transform: translateX(calc(var(--x) / 0.066)) scaleX(1); transition-delay: calc(var(--ms) * .3 * var(--d)); }
+.sr-intro { position: absolute; z-index: 6; right: 16px; bottom: 64px; border-radius: 999px; background: rgb(0 0 0 / .65); color: #fff; padding: 8px 18px; }
+.sr-photo { perspective: 700px; }
+.sr-photo > div { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.65,0,.35,1); }
+.sr-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; backface-visibility: hidden; }
+.sr-photo img + img { transform: rotateY(180deg); }
+.sr-photo[data-side="back"] > div { transform: rotateY(180deg); }
+
+/* fitting room: warm spotlight, timber slats, polished floor */
+.sr-fitting { background:
+  radial-gradient(ellipse 22% 9% at 50% 88%, rgb(60 30 15 / .45), transparent),
+  radial-gradient(ellipse 30% 60% at 50% 0%, rgb(255 248 232 / .85), transparent),
+  linear-gradient(transparent 0 76%, rgb(255 255 255 / .35) 76% 76.6%, rgb(120 75 50 / .28) 77%, rgb(255 236 215 / .25)) 24% 0 / 0 0,
+  linear-gradient(90deg, transparent 24%, rgb(0 0 0 / .35) 24%, transparent 29% 71%, rgb(0 0 0 / .35) 76%, transparent 76%),
+  linear-gradient(90deg, transparent 24%, #e9d3bf 24% 76%, transparent 76%),
+  linear-gradient(rgb(255 190 140 / .18), rgb(0 0 0 / .45)),
+  repeating-linear-gradient(90deg, rgb(0 0 0 / .55) 0 2px, transparent 3px 11px, rgb(255 180 140 / .14) 12px, rgb(0 0 0 / .5) 15px 18px), var(--wood); }
+.sr-model { filter: drop-shadow(10px 8px 14px rgb(60 25 10 / .35)); }
+@media (max-width: 640px) { .sr-fitting { background: radial-gradient(ellipse 80% 60% at 50% 0%, #fff6e8, transparent), linear-gradient(#ecd9c8, #d8bda6); } .sr-intro { bottom: 110px; } }
+
+/* nothing but the jacket and Skip until the intro is over */
+body:has(> main [data-veil]) > header, body:has(> main [data-veil]) > footer, body:has(> main [data-veil]) > main > section:not(.sr-root),
+[data-veil] > .sr-hud, [data-veil] .sr-badge { visibility: hidden; }
